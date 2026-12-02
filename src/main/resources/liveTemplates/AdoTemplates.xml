@@ -1,0 +1,80 @@
+<templateSet group="ADO Pipeline Templates">
+  <template name="adoif" value="- $${{ if $CONDITION$ }}:&#10;  - $END$" description="Conditional step" toReformat="false" toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="&quot;eq(parameters.enabled, true)&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adoelseif" value="- $${{ elseif $CONDITION$ }}:&#10;  - $END$" description="Alternative conditional step" toReformat="false" toShortenFQNames="false">
+    <variable name="CONDITION" expression="" defaultValue="&quot;eq(parameters.os, 'linux')&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adoelse" value="- $${{ else }}:&#10;  - $END$" description="Fallback step" toReformat="false" toShortenFQNames="false">
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adoeach" value="- $${{ each $ITEM$ in parameters.$LIST$ }}:&#10;  - $END$" description="Loop over a parameter" toReformat="false" toShortenFQNames="false">
+    <variable name="ITEM" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true" />
+    <variable name="LIST" expression="" defaultValue="&quot;items&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adoextends" value="extends:&#10;  template: $PATH$&#10;  parameters:&#10;    $END$" description="Extend a pipeline template" toReformat="false" toShortenFQNames="false">
+    <variable name="PATH" expression="" defaultValue="&quot;templates/base.yml&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adotemplate" value="- template: $PATH$&#10;  parameters:&#10;    $END$" description="Include a template" toReformat="false" toShortenFQNames="false">
+    <variable name="PATH" expression="" defaultValue="&quot;templates/build.yml&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adoparam" value="- name: $NAME$&#10;  type: $TYPE$&#10;  default: $VALUE$$END$" description="Typed parameter declaration" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;enabled&quot;" alwaysStopAt="true" />
+    <variable name="TYPE" expression="" defaultValue="&quot;boolean&quot;" alwaysStopAt="true" />
+    <variable name="VALUE" expression="" defaultValue="&quot;true&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adosteps" value="parameters:&#10;- name: $NAME$&#10;  type: string&#10;  default: $DEFAULT$&#10;steps:&#10;- script: echo &quot;$${{ parameters.$NAME$ }}&quot;$END$" description="Steps template" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;message&quot;" alwaysStopAt="true" />
+    <variable name="DEFAULT" expression="" defaultValue="&quot;hello&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adojob" value="- job: $NAME$&#10;  steps:&#10;  - $END$" description="Job with steps" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;Build&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adostage" value="- stage: $NAME$&#10;  jobs:&#10;  - job: $JOB$&#10;    steps:&#10;    - $END$" description="Stage with jobs" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="&quot;Build&quot;" alwaysStopAt="true" />
+    <variable name="JOB" expression="" defaultValue="&quot;Compile&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adorepo" value="resources:&#10;  repositories:&#10;  - repository: $ALIAS$&#10;    type: git&#10;    name: $REPO$&#10;    ref: refs/heads/$BRANCH$$END$" description="External template repository" toReformat="false" toShortenFQNames="false">
+    <variable name="ALIAS" expression="" defaultValue="&quot;shared&quot;" alwaysStopAt="true" />
+    <variable name="REPO" expression="" defaultValue="&quot;Project/Templates&quot;" alwaysStopAt="true" />
+    <variable name="BRANCH" expression="" defaultValue="&quot;main&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+  <template name="adotask" value="- task: $TASK$&#10;  inputs:&#10;    $END$" description="Task with inputs" toReformat="false" toShortenFQNames="false">
+    <variable name="TASK" expression="" defaultValue="&quot;Bash@3&quot;" alwaysStopAt="true" />
+    <context>
+      <option name="ADO_PIPELINE" value="true" />
+    </context>
+  </template>
+</templateSet>

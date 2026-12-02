@@ -1,0 +1,30 @@
+<idea-plugin>
+  <id>dev.ado.idea.templates</id>
+  <name>ADO Pipeline Templates</name>
+  <version>1.0.0</version>
+  <vendor>idea-ado-plugin</vendor>
+  <idea-version since-build="263.7307" until-build="263.*"/>
+  <description>Azure Pipelines YAML expression highlighting, conditional branch checks, template and script navigation, and template parameter assistance.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>org.jetbrains.plugins.yaml</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <annotator language="yaml" implementationClass="dev.ado.idea.PipelineAnnotator"/>
+    <gotoDeclarationHandler implementation="dev.ado.idea.PipelineNavigation" order="first"/>
+    <completion.contributor language="yaml" implementationClass="dev.ado.idea.ParameterCompletion" order="first"/>
+    <completion.contributor language="yaml" implementationClass="dev.ado.idea.EditorCompletion" order="first"/>
+    <liveTemplateContext contextId="ADO_PIPELINE" implementation="dev.ado.idea.PipelineContext"/>
+    <defaultLiveTemplates file="/liveTemplates/AdoTemplates.xml"/>
+  </extensions>
+  <actions>
+    <action id="ADO.Templates.Dependencies" class="dev.ado.idea.DependenciesAction" text="ADO: Show Template Dependencies"
+            description="Browse nested template calls and open their files">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+    <action id="ADO.Templates.Preview" class="dev.ado.idea.PreviewAction" text="ADO: Preview Expanded YAML on Azure DevOps">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+    <action id="ADO.Templates.Callers" class="dev.ado.idea.FindCallersAction" text="ADO: Find Template Callers">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>
